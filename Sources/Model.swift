@@ -2,7 +2,7 @@ import AppKit
 import LocalAuthentication
 import SwiftUI
 
-enum Section: String, CaseIterable { case history = "History", saved = "Saved", logins = "Logins" }
+enum Section: String, CaseIterable { case history = "History", saved = "Saved", logins = "Logins", sharing = "Sharing" }
 
 final class Model: ObservableObject {
     @Published var history: [Clip] = []

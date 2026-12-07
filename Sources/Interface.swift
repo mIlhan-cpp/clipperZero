@@ -2,6 +2,7 @@ import SwiftUI
 
 struct Panel: View {
     @ObservedObject var model: Model
+    @StateObject private var sharing = Sharing()
     @FocusState private var searching: Bool
     private var clips: [Clip] {
         (model.section == .saved ? model.saved : model.history).filter { model.search.isEmpty || $0.label.localizedCaseInsensitiveContains(model.search) }
@@ -38,7 +39,9 @@ struct Panel: View {
                     }.frame(maxWidth: .infinity, alignment: .leading).padding(4)
                 }
             }
-            if model.section == .logins && !model.unlocked {
+            if model.section == .sharing {
+                SharingView(model: model, sharing: sharing)
+            } else if model.section == .logins && !model.unlocked {
                 Spacer()
                 VStack(spacing: 12) {
                     Image(systemName: "lock.fill").font(.largeTitle)
