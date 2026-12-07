@@ -21,7 +21,7 @@ enum BrowserFill {
         case "com.google.Chrome":
             application = "com.google.Chrome"
             tab = "active tab of front window"
-        default: throw Problem("Open ClipShelf from the sign-in page in Safari or Chrome.")
+        default: throw Problem("Open clipperZero from the sign-in page in Safari or Chrome.")
         }
         let tell = "tell application id \"" + application + "\" to "
         let activeURL = try run(tell + "get URL of " + tab)
@@ -44,7 +44,7 @@ enum BrowserFill {
         var error: NSDictionary?
         let result = NSAppleScript(source: script)?.executeAndReturnError(&error)
         guard error == nil, let message = result?.stringValue else {
-            throw Problem("AutoFill needs browser permission. Enable Allow JavaScript from Apple Events in Safari’s developer settings or Chrome’s View → Developer menu, and allow ClipShelf in System Settings → Privacy & Security → Automation.")
+            throw Problem("AutoFill needs browser permission. Enable Allow JavaScript from Apple Events in Safari’s developer settings or Chrome’s View → Developer menu, and allow clipperZero in System Settings → Privacy & Security → Automation.")
         }
         return message
     }

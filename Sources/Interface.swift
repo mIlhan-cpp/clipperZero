@@ -14,7 +14,7 @@ struct Panel: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack {
                 Image(systemName: "clipboard").font(.title2)
-                Text("ClipShelf").font(.title2.bold())
+                Text("clipperZero").font(.title2.bold())
                 Spacer()
                 if model.section == .logins && model.unlocked {
                     Button("Lock", action: model.lock)

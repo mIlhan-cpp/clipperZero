@@ -99,7 +99,7 @@ final class Model: ObservableObject {
         guard !authenticating else { return }
         let context = LAContext()
         auth = context; authenticating = true
-        context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: "Unlock your ClipShelf logins") { ok, _ in
+        context.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: "Unlock your clipperZero logins") { ok, _ in
             DispatchQueue.main.async {
                 guard self.auth === context else { return }
                 self.auth = nil; self.authenticating = false

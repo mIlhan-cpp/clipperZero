@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0"><dict>
-<key>CFBundleName</key><string>ClipShelf</string>
+<key>CFBundleName</key><string>clipperZero</string>
 <key>CFBundleIdentifier</key><string>local.clipshelf.mac</string>
-<key>CFBundleExecutable</key><string>ClipShelf</string>
+<key>CFBundleExecutable</key><string>clipperZero</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleVersion</key><string>1</string>
 <key>CFBundleShortVersionString</key><string>1.0</string>

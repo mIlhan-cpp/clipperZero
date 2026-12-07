@@ -15,16 +15,16 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let other = NSRunningApplication.runningApplications(withBundleIdentifier: "local.clipshelf.mac").first { $0.processIdentifier != ProcessInfo.processInfo.processIdentifier }
         if let other { other.activate(options: []); NSApp.terminate(nil); return }
         panel = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 575, height: 470), styleMask: [.titled, .closable, .resizable], backing: .buffered, defer: false)
-        panel.title = "ClipShelf"; panel.isReleasedWhenClosed = false; panel.delegate = self
+        panel.title = "clipperZero"; panel.isReleasedWhenClosed = false; panel.delegate = self
         panel.contentView = NSHostingView(rootView: Panel(model: model))
         panel.center()
         model.show = { [weak self] in self?.present() }
         model.hide = { [weak self] in self?.dismiss() }
         status = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        status.button?.image = NSImage(systemSymbolName: "clipboard", accessibilityDescription: "ClipShelf")
+        status.button?.image = NSImage(systemSymbolName: "clipboard", accessibilityDescription: "clipperZero")
         let menu = NSMenu()
-        menu.addItem(withTitle: "Open ClipShelf   ⌃⌥V", action: #selector(present), keyEquivalent: "").target = self
-        menu.addItem(withTitle: "Quit ClipShelf", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        menu.addItem(withTitle: "Open clipperZero   ⌃⌥V", action: #selector(present), keyEquivalent: "").target = self
+        menu.addItem(withTitle: "Quit clipperZero", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         status.menu = menu
         var event = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
         InstallEventHandler(GetApplicationEventTarget(), { _, _, ptr in
@@ -33,7 +33,7 @@ final class App: NSObject, NSApplicationDelegate, NSWindowDelegate {
             return noErr
         }, 1, &event, Unmanaged.passUnretained(self).toOpaque(), nil)
         let code = RegisterEventHotKey(UInt32(kVK_ANSI_V), UInt32(controlKey | optionKey), EventHotKeyID(signature: 0x43534846, id: 1), GetApplicationEventTarget(), 0, &hotkey)
-        if code != noErr { model.message = "Control–Option–V is in use. Open ClipShelf from the menu bar." }
+        if code != noErr { model.message = "Control–Option–V is in use. Open clipperZero from the menu bar." }
         let clock = Timer(timeInterval: 0.4, repeats: true) { [weak self] _ in self?.model.tick() }
         timer = clock; RunLoop.main.add(clock, forMode: .common)
         localMonitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown,.leftMouseDown,.scrollWheel]) { [weak self] event in
